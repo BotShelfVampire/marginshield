@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarginShield — Anti-Liquidation Emergency Margin Teleport (LI.FI Intents + MCP)</title>
+  <meta name="description" content="Zero-custody emergency margin teleport from Arbitrum/Base/OP/ETH/Solana to HyperEVM, Hyperliquid Perps, and Solana (Drift/Jupiter Perps) via LI.FI Intents." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">MIT OSS</span>
+        <strong>MarginShield</strong>
+        <span class="brand-sub" data-i18n="brandSub">Anti-Liquidation Margin Teleport</span>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill-safe" data-i18n="zeroCustody">Zero-Custody · Unsigned Tx Only</span>
+        <button id="langToggle" class="btn-ghost" type="button">日本語 / EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-kicker" data-i18n="heroKicker">OPEN ON-CHAIN SAFETY NET · PERP EMERGENCY PLUMBING</div>
+      <h1 data-i18n="heroTitle">Teleport Idle USDC Before Liquidation Hits.</h1>
+      <p class="hero-lead" data-i18n="heroLead">
+        Zero-custody, MIT-licensed emergency safety infrastructure that prevents avoidable liquidations and stranded cross-chain funds.
+      </p>
+      <div class="hero-metrics">
+        <div class="metric-card">
+          <span class="metric-label" data-i18n="m1Label">Fastest Intent Corridor</span>
+          <strong class="metric-val ok">Arbitrum → HyperEVM (~11s)</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label" data-i18n="m2Label">Transparent Router Fee</span>
+          <strong class="metric-val">0.30% (30 bps) via LI.FI</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label" data-i18n="m3Label">Bot Automation Ready</span>
+          <strong class="metric-val">Stdio MCP (Unsigned Tx Only)</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="teleport">
+      <div class="section-head">
+        <h2 data-i18n="tpTitle">Emergency Margin Teleport (Fastest vs Cheapest Comparator)</h2>
+        <p data-i18n="tpSub">
+          Compare LI.FI FASTEST (Intents) vs CHEAPEST routes side-by-side. Prepare an unsigned transaction or hand off to your browser wallet—never paste a private key.
+        </p>
+      </div>
+
+      <form id="teleportForm" class="card">
+        <div class="form-grid">
+          <label>
+            <span data-i18n="srcChainLbl">Idle Collateral Source Chain</span>
+            <select id="srcChain"></select>
+          </label>
+          <label>
+            <span data-i18n="srcTokenLbl">Source Token</span>
+            <select id="srcToken"></select>
+          </label>
+          <label>
+            <span data-i18n="dstVenueLbl">Target Perp Venue / Margin Chain</span>
+            <select id="dstVenue"></select>
+          </label>
+          <label>
+            <span data-i18n="amountLbl">Emergency Amount (USD / Token Units)</span>
+            <input id="amountInput" type="text" value="14200" required />
+          </label>
+          <label>
+            <span data-i18n="liqPctLbl">Distance to Liquidation (%) — for Survival Card</span>
+            <input id="liqBufferInput" type="text" value="1.4" required />
+          </label>
+          <label>
+            <span data-i18n="walletLbl">Your Public Wallet Address (Never a Private Key)</span>
+            <input id="walletInput" type="text" value="0xa22BbF67c85264e2606E133315858f9567DEfF8D" required />
+          </label>
+        </div>
+
+        <div class="fee-banner">
+          <strong data-i18n="feeTitle">Transparent Fee Disclosure:</strong>
+          <span data-i18n="feeBody">
+            MarginShield attaches a 0.30% (0.003) LI.FI distributionFee settled atomically in the same transaction (plus standard LI.FI / bridge / gas costs). Non-custodial, zero private key input.
+          </span>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="btnCompare" class="btn-primary" data-i18n="btnCompare">Compare Live FASTEST vs CHEAPEST</button>
+          <button type="button" id="btnSim" class="btn-secondary" data-i18n="btnSim">Run Offline Survival Simulation</button>
+        </div>
+      </form>
+
+      <div id="compareResult" class="compare-grid hidden" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="receipt-section">
+      <div class="section-head">
+        <h2 data-i18n="rcTitle">Survival Proof Receipt Card (Canvas PNG)</h2>
+        <p data-i18n="rcSub">Generate a verifiable-style survival card after simulating or executing a teleport. Download PNG, copy summary, or share to X.</p>
+      </div>
+      <div class="card receipt-wrap">
+        <canvas id="receiptCanvas" width="1200" height="630" class="receipt-canvas"></canvas>
+        <div class="actions" style="margin-top:14px;">
+          <button type="button" id="btnDownloadPng" class="btn-primary" data-i18n="btnDownload">Download Survival PNG</button>
+          <button type="button" id="btnCopySummary" class="btn-secondary" data-i18n="btnCopy">Copy Survival Summary</button>
+          <a id="btnShareX" class="btn-link btn-ghost" href="#" target="_blank" rel="noopener noreferrer" data-i18n="btnShareX">Share on X</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mcp-section">
+      <div class="section-head">
+        <h2 data-i18n="mcpTitle">AI Trading Bot MCP Server (mcp/server.mjs)</h2>
+        <p data-i18n="mcpSub">Attach MarginShield to autonomous perp bots so they can quote and build unsigned emergency margin teleports when maintenance margin drops.</p>
+      </div>
+      <div class="card">
+        <pre class="tx-json">{
+  "mcpServers": {
+    "marginshield": {
+      "command": "node",
+      "args": ["./mcp/server.mjs"]
+    }
+  }
+}</pre>
+        <p class="small-note">Tools exposed: <code>quote_margin_teleport</code> &amp; <code>build_unsigned_teleport_tx</code> (unsigned payload only; 0.30% LI.FI distributionFees disclosed in every response).</p>
+      </div>
+    </section>
+
+    <section class="section safety-net" id="keep-safety-net-open">
+      <div class="section-head">
+        <div class="hero-kicker" data-i18n="pgKicker">PUBLIC GOODS INFRASTRUCTURE · SAVE-TO-TIP</div>
+        <h2 data-i18n="pgTitle">Keep the Safety Net Open</h2>
+        <p data-i18n="pgDesc">
+          Zero-custody, MIT-licensed emergency safety infrastructure that prevents avoidable liquidations and stranded cross-chain funds. If MarginShield saved your position, you can voluntarily support open-source maintenance on any of 10 chains.
+        </p>
+      </div>
+
+      <div id="qfBanner" class="qf-banner hidden">
+        <strong id="qfLabel"></strong>
+        <a id="qfLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary">Open QF Round</a>
+      </div>
+
+      <div id="walletGrid" class="wallet-grid"></div>
+      <p class="disclaimer" id="donationDisclaimer"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>MarginShield · MIT License · Non-Custodial Public Infrastructure</span>
+      <span>No private keys collected · Unsigned Tx only</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
