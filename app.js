@@ -1,3 +1,4 @@
+const escapeHtml = (v) => String(v ?? "").replace(/[&<>"'\`]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;", "\`": "&#96;" }[c]));
 import { MARGINSHIELD_CONFIG } from "./config.js";
 import { buildTeleportQuoteUrl, compareFastestAndCheapest, formatBaseUnits, getFeeReceiverForChain, toBaseUnits } from "./lifi.js";
 import { buildShareText, renderSurvivalReceipt } from "./receipt.js";
@@ -123,7 +124,7 @@ function updateReceipt(data) {
 
 function renderRouteCard(title, route, isFastest) {
   if (route.error) {
-    return `<div class="route-card"><h3>${title}</h3><p style="color:var(--danger)">${route.error}</p></div>`;
+    return `<div class="route-card"><h3>${title}</h3><p style="color:var(--danger)">${escapeHtml(route.error)}</p></div>`;
   }
   const out = formatBaseUnits(route.toAmount, route.toDecimals || 6);
   const minOut = formatBaseUnits(route.toAmountMin, route.toDecimals || 6);
@@ -135,12 +136,12 @@ function renderRouteCard(title, route, isFastest) {
         <span class="pill-safe">0.30% → ${route.receiver.slice(0, 8)}…${route.receiver.slice(-5)}</span>
       </div>
       <div class="route-kpis">
-        <div class="kpi"><span>Tool</span><strong>${route.tool}</strong></div>
+        <div class="kpi"><span>Tool</span><strong>${escapeHtml(route.tool)}</strong></div>
         <div class="kpi"><span>Est. Speed</span><strong>${route.executionDurationSec ?? "N/A"}s</strong></div>
-        <div class="kpi"><span>Est. Margin</span><strong>${out} ${route.toSymbol}</strong></div>
-        <div class="kpi"><span>Min Margin</span><strong>${minOut} ${route.toSymbol}</strong></div>
+        <div class="kpi"><span>Est. Margin</span><strong>${out} ${escapeHtml(route.toSymbol)}</strong></div>
+        <div class="kpi"><span>Min Margin</span><strong>${minOut} ${escapeHtml(route.toSymbol)}</strong></div>
       </div>
-      <pre class="tx-json">${txJson}</pre>
+      <pre class="tx-json">${escapeHtml(txJson)}</pre>
     </div>
   `;
 }
@@ -232,7 +233,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       }
     } catch (err) {
-      out.innerHTML = `<div class="card" style="color:var(--danger)">Error: ${err.message}</div>`;
+      out.innerHTML = `<div class="card" style="color:var(--danger)">Error: ${escapeHtml(err.message)}</div>`;
     }
   });
 
@@ -279,7 +280,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (err) {
       const out = document.getElementById("compareResult");
       out.classList.remove("hidden");
-      out.innerHTML = `<div class="card" style="color:var(--danger)">Input error: ${err.message}</div>`;
+      out.innerHTML = `<div class="card" style="color:var(--danger)">Input error: ${escapeHtml(err.message)}</div>`;
     }
   });
 

@@ -116,3 +116,7 @@ export const MARGINSHIELD_CONFIG = {
     }
   ]
 };
+
+// Fee recipients are pinned: frozen at load, never read from URL, cookies or storage.
+Object.freeze(MARGINSHIELD_CONFIG.feeReceivers);
+Object.freeze(MARGINSHIELD_CONFIG);
