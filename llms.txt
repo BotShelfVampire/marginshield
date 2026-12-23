@@ -1,0 +1,23 @@
+# MarginShield
+
+> MarginShield is a free, non-custodial, MIT-licensed static web tool that compares LI.FI routes (FASTEST via Intents vs CHEAPEST) for moving idle USDC from other chains to perpetual-futures margin venues, and prepares unsigned transactions that the user signs in their own wallet. It never asks for private keys.
+
+Live URL: https://botshelfvampire.github.io/marginshield/
+
+## Supported corridors
+- Source chains: Arbitrum, Base, OP Mainnet, Ethereum, Solana.
+- Destinations: HyperEVM / Hyperliquid perpetuals, and Solana perpetuals (Drift, Jupiter Perps).
+- Example: Arbitrum to HyperEVM via LI.FI Intents in about 11 seconds (route-dependent).
+
+## Features
+- Side-by-side fastest vs cheapest route comparison.
+- Unsigned transaction preparation or browser-wallet handoff.
+- Stdio MCP interface for bot automation (unsigned transactions only).
+
+## Fees and custody
+- Transparent 0.30% (30 bps) LI.FI routing fee plus standard bridge and gas costs.
+- Non-custodial: unsigned transactions only.
+
+## Pages
+- [Home](https://botshelfvampire.github.io/marginshield/)
+- [Sitemap](https://botshelfvampire.github.io/marginshield/sitemap.xml)
