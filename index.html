@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gYQtpFuhDMCEtuwPrSLQbnUqI3yp766V1uw0QZxMVLA='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://li.quest; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gYQtpFuhDMCEtuwPrSLQbnUqI3yp766V1uw0QZxMVLA='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://li.quest; font-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MarginShield — Anti-Liquidation Emergency Margin Teleport (LI.FI Intents + MCP)</title>
@@ -176,7 +176,15 @@
       <div id="walletGrid" class="wallet-grid"></div>
       <p class="disclaimer" id="donationDisclaimer"></p>
     </section>
-  </main>
+  
+  <!-- SwapRoute swap panel (embedded from /embed/, same site). Fee 0.25% is fixed inside the embed. -->
+  <section class="section" id="swaproute-swap">
+    <h2>Swap tokens with SwapRoute</h2>
+    <p>Non-custodial: the swap is built unsigned and signed in your own wallet. SwapRoute never holds your funds or keys. The fee is 0.25%, shown before you confirm.</p>
+    <iframe src="/embed/?lang=en" width="100%" height="760" style="border:0;display:block;max-width:520px;margin:0 auto" title="SwapRoute swap" loading="lazy" referrerpolicy="no-referrer"></iframe>
+    <p><a href="https://botshelfvampire.github.io/embed/" target="_blank" rel="noopener noreferrer">Open the SwapRoute swap in its own page</a> &middot; <a href="https://botshelfvampire.github.io/pairs/">Swap pairs</a></p>
+  </section>
+</main>
 
   <footer class="footer">
     <div class="container footer-inner">
